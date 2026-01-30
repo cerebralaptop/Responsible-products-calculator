@@ -37,10 +37,10 @@
     const { useState, useMemo, useCallback, useEffect } = React;
 
     // ==================== DATA ====================
-    // Data URLs - update these CSVs in GitHub to change the calculator
+    // Data URLs - local CSV files (requires serving via web server)
     const DATA_URLS = {
-      initiatives: 'https://raw.githubusercontent.com/jochapam/RPVtest1234/main/initiative_list.csv',
-      combinations: 'https://raw.githubusercontent.com/jochapam/RPVtest1234/main/RPV_combinations_data.csv',
+      initiatives: './initiative_list.csv',
+      combinations: './RPV_combinations_data.csv',
     };
 
     // Will be populated from CSV

@@ -41,9 +41,11 @@ Responsible-products-calculator/
 └── DESIGN_DOC.md       # This document
 ```
 
-### External Data Sources (GitHub-hosted CSVs)
+### External Data Sources (Local CSVs)
 - `initiative_list.csv` - List of recognized sustainability initiatives
 - `RPV_combinations_data.csv` - Lookup table mapping initiative combinations to tiers
+
+**Note:** These files must be served via a web server (e.g., `npx serve .` or `python -m http.server`). Opening `index.html` directly as a file will fail due to browser CORS restrictions.
 
 ### Architecture Pattern
 - **Single-Page Application (SPA)** with client-side rendering
@@ -320,18 +322,20 @@ setCategoryData(prev => ({
 ## 9. Development Guidelines
 
 ### Running the Application
-1. Open `index.html` directly in a browser, OR
-2. Serve with any static file server:
-   ```bash
-   npx serve .
-   # or
-   python -m http.server 8000
-   ```
+**Important:** The app must be served via a web server to load local CSV files.
+
+```bash
+npx serve .
+# or
+python -m http.server 8000
+```
+
+Then open `http://localhost:3000` (or `:8000` for Python) in your browser.
 
 ### Modifying Initiative Data
-1. Update the CSV files in the GitHub repository
+1. Edit the local CSV files (`initiative_list.csv` and `RPV_combinations_data.csv`)
 2. Files are fetched fresh on each page load
-3. Changes propagate immediately after CSV updates
+3. Refresh the browser to see changes
 
 ### Adding a New Category
 1. Add category config to `CATEGORY_CONFIG` object
